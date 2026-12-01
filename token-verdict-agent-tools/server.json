@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.workers.tariffdata.token-verdict/token-verdict",
+  "title": "Token Verdict (x402)",
+  "description": "A-F token grade, rug/honeypot flags and live DEX price for Base, ETH, BSC, Solana. USDC per call.",
+  "version": "1.0.0",
+  "websiteUrl": "https://token-verdict.tariffdata.workers.dev/llms.txt",
+  "repository": { "url": "https://github.com/wally-builds/token-verdict-agent-tools", "source": "github" },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://token-verdict.tariffdata.workers.dev/mcp" }
+  ]
+}

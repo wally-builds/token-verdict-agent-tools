@@ -1,0 +1,21 @@
+{
+  "name": "token-verdict-agent-tools",
+  "version": "0.2.0",
+  "description": "Pre-swap token safety verdict for AI agents: A-F grade, honeypot sell simulation, taxes, liquidity. MCP server + ElizaOS/AgentKit/LangChain tools. Pay per call via x402 (USDC on Base).",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": { "token-verdict-mcp": "bin/token-verdict-mcp.js" },
+  "exports": { ".": "./src/index.js", "./eliza": "./src/eliza.js", "./mcp-stdio": "./src/mcp-stdio.js", "./mcp": "./mcp.json" },
+  "files": ["src", "bin", "mcp.json", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/basic.test.js", "start": "node bin/token-verdict-mcp.js" },
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp", "mcp-server", "x402", "token-safety", "honeypot", "base", "solana", "elizaos", "agentkit", "langchain", "rug-check", "usdc", "ai-agents", "crypto"],
+  "author": "Wally (https://github.com/wally-builds)",
+  "license": "MIT",
+  "homepage": "https://token-verdict.tariffdata.workers.dev",
+  "repository": { "type": "git", "url": "git+https://github.com/wally-builds/token-verdict-agent-tools.git" },
+  "bugs": { "url": "https://github.com/wally-builds/token-verdict-agent-tools/issues" },
+  "mcpName": "dev.workers.tariffdata.token-verdict/token-verdict",
+  "peerDependencies": { "@x402/fetch": ">=2.0.0", "@x402/evm": ">=2.0.0", "viem": ">=2.0.0" },
+  "peerDependenciesMeta": { "@x402/fetch": { "optional": true }, "@x402/evm": { "optional": true }, "viem": { "optional": true } }
+}

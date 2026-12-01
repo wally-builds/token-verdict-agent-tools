@@ -1,0 +1,1 @@
+{ "mcpServers": { "token-verdict": { "type": "http", "url": "https://token-verdict.tariffdata.workers.dev/mcp" } } }

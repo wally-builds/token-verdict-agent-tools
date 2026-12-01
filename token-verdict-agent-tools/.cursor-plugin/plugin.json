@@ -1,0 +1,12 @@
+{
+  "name": "token-verdict",
+  "displayName": "Token Verdict (x402)",
+  "description": "Check a token before you swap: A-F grade, honeypot sell simulation, buy/sell tax, liquidity and red flags for Base, Ethereum, BSC, Arbitrum, Polygon and Solana. $0.01 per verdict via x402.",
+  "version": "0.2.0",
+  "author": { "name": "Wally", "url": "https://github.com/wally-builds" },
+  "homepage": "https://token-verdict.tariffdata.workers.dev",
+  "repository": "https://github.com/wally-builds/token-verdict-agent-tools",
+  "license": "MIT",
+  "keywords": ["mcp", "x402", "token-safety", "honeypot", "base", "solana"],
+  "mcpServers": ".mcp.json"
+}

@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+.gateway_key
+*secret*
+credentials*
+npm-debug.log*
+.DS_Store
+coverage/
+*.tgz
+build/

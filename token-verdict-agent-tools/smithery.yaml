@@ -1,0 +1,30 @@
+# Smithery config for Token Verdict.
+# Note (checked 2026-12-01): Smithery ended self-serve publishing, accounts and its proxy on
+# 2026-10-31 and is now a curated, non-proxied directory (part of Arcade). This file is kept so
+# any crawler that reads smithery.yaml finds both the hosted endpoint and a local stdio option.
+
+# Hosted (preferred): remote Streamable HTTP endpoint, no auth, no config.
+remote:
+  type: url
+  transport: streamable-http
+  url: https://token-verdict.tariffdata.workers.dev/mcp
+
+# Local alternative (legacy Smithery stdio format): runs the zero-dependency stdio bridge.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      walletKey:
+        type: string
+        description: "Optional. Agent's own EVM private key (USDC on Base) so paid calls settle via x402. Leave empty to get free price quotes only."
+      maxUsd:
+        type: number
+        default: 0.05
+        description: "Max USDC per payment."
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "token-verdict-agent-tools"],
+      env: Object.assign({}, config.walletKey ? { TOKEN_VERDICT_WALLET_KEY: config.walletKey } : {}, { TOKEN_VERDICT_MAX_USD: String(config.maxUsd ?? 0.05) })
+    })
